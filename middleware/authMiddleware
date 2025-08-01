@@ -1,0 +1,17 @@
+const jwt = require ('jsonwebtoken')
+const requireAuth = (req, res, next) => {
+const token = req.cookies.jwt
+console.log(req.cookies.jwt)
+if (token) {
+    jwt. verify(token, '388cd170b5793', (err, user) => {
+        if(err){
+            json.status(400).json({Error : err.message})
+        }else{
+            req.user = user
+            next()
+        }
+    })
+}else{
+    res.status(400).json({Error : "No Token"})
+}}
+module.exports=requireAuth
